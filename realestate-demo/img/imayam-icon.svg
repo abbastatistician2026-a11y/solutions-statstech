@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 -8 276 324">
+  <!-- map pin: green ring, house roof, window, orange point -->
+  <path d="M104 178 A100 100 0 1 1 254 178" fill="none" stroke="#3A7D34" stroke-width="26" stroke-linecap="round"/>
+  <path d="M90 170 L260 170 L178 304 Z" fill="#EA6A1F" stroke="#EA6A1F" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M62 178 L178 66 L294 178" fill="none" stroke="#2B3175" stroke-width="17" stroke-linejoin="miter"/>
+  <rect x="203" y="70" width="20" height="40" fill="#2B3175"/>
+  <path d="M100 182 L178 106 L256 182 Z" fill="#fff"/>
+  <g>
+    <rect x="154" y="118" width="20" height="20" rx="3" fill="#C8581E"/><rect x="182" y="118" width="20" height="20" rx="3" fill="#EA6A1F"/>
+    <rect x="154" y="146" width="20" height="20" rx="3" fill="#3A7D34"/><rect x="182" y="146" width="20" height="20" rx="3" fill="#2F6A2A"/>
+  </g>
+  
+  </svg>

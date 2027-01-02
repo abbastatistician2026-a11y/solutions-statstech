@@ -17,7 +17,7 @@
  *   5. Copy the web-app address (ends in /exec) into FORM_ENDPOINT in realestate-demo/index.html.
  */
 const NOTIFY_EMAIL = "owner@example.com";   // who receives the enquiries: change to the client's email
-const COMPANY = "Nova Land Promoters";
+const COMPANY = "Imayam Promoters";
 const SALES_PHONE = "+91 00000 00001";
 const SHEET_NAME = "Enquiries";
 const COLUMNS = ["Received", "Name", "Phone", "Email", "Interested in", "Site visit date", "Best time", "Message", "Shortlist", "Language", "Page", "Came from", "Device"];

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 324" role="img" aria-label="Imayam Promoters">
+  <title>Imayam Promoters</title>
+  <!-- map pin: green ring, house roof, window, orange point -->
+  <path d="M104 178 A100 100 0 1 1 254 178" fill="none" stroke="#3A7D34" stroke-width="26" stroke-linecap="round"/>
+  <path d="M90 170 L260 170 L178 304 Z" fill="#EA6A1F" stroke="#EA6A1F" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M62 178 L178 66 L294 178" fill="none" stroke="#2B3175" stroke-width="17" stroke-linejoin="miter"/>
+  <rect x="203" y="70" width="20" height="40" fill="#2B3175"/>
+  <path d="M100 182 L178 106 L256 182 Z" fill="#fff"/>
+  <g>
+    <rect x="154" y="118" width="20" height="20" rx="3" fill="#C8581E"/><rect x="182" y="118" width="20" height="20" rx="3" fill="#EA6A1F"/>
+    <rect x="154" y="146" width="20" height="20" rx="3" fill="#3A7D34"/><rect x="182" y="146" width="20" height="20" rx="3" fill="#2F6A2A"/>
+  </g>
+  <defs><clipPath id="txt"><rect x="380" y="30" width="960" height="186"/><rect x="740" y="30" width="60" height="272"/></clipPath></defs>
+  <!-- IMAYAM -->
+  <g clip-path="url(#txt)"><g fill="none" stroke="#3A7D34" stroke-width="36" stroke-linejoin="miter" stroke-linecap="butt">
+    <path d="M402 20 V240"/>
+    <path d="M466 240 V30 L532 132 L598 30 V240"/>
+    <path d="M814 12 L885 118 L956 12 M885 118 V240"/>
+    <path d="M1000 240 V74 L1026 48 H1110 V240 M1000 142 H1110"/>
+    <path d="M1166 240 V30 L1232 132 L1298 30 V240"/>
+  </g>
+  <path d="M660 240 V74 L686 48 H770 V330 M660 142 H770" fill="none" stroke="#EA6A1F" stroke-width="36" stroke-linejoin="miter"/></g>
+  <!-- PROMOTERS -->
+  <g fill="none" stroke="#2B3175" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="square">
+    <path d="M816 298 V256 H848 Q856 256 856 264 V272 Q856 280 848 280 H816"/>
+    <path d="M874 298 V256 H906 Q914 256 914 264 V272 Q914 280 906 280 H874 M900 280 L914 298"/>
+    <rect x="932" y="256" width="42" height="42" rx="8"/>
+    <path d="M994 298 V256 L1016 280 L1038 256 V298"/>
+    <rect x="1058" y="256" width="42" height="42" rx="8"/>
+    <path d="M1118 256 H1158 M1138 256 V298"/>
+    <path d="M1212 256 H1178 V298 H1212 M1178 277 H1206"/>
+    <path d="M1230 298 V256 H1262 Q1270 256 1270 264 V272 Q1270 280 1262 280 H1230 M1256 280 L1270 298"/>
+    <path d="M1324 256 H1296 Q1288 256 1288 264 V269 Q1288 277 1296 277 H1316 Q1324 277 1324 285 V290 Q1324 298 1316 298 H1288"/>
+  </g>
+</svg>
