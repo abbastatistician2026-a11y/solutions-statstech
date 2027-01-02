@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nova Land Promoters (demo website) | DTCP approved plots</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A demo real estate website made by StatsTech Solutions. All names, places, numbers and pictures are made up.">
+<meta name="theme-color" content="#1E4D2B">
+<link rel="icon" href="img/logo-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1E4D2B;--g2:#2E6B3C;--gl:#E7F0E4;--o:#E8891E;--o2:#C96F0C;--ol:#FDF0E0;--ink:#1B2420;--mute:#5E6B63;--line:#E4E1D8;--bg:#FAF8F3;--card:#fff;--r:18px;--sh:0 10px 30px -12px rgba(30,77,43,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .4em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+.wrap{width:min(1200px,100% - 40px);margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;font:600 15px Inter;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn--o{background:var(--o);color:#fff;box-shadow:0 10px 24px -10px var(--o)}.btn--o:hover{background:var(--o2)}
+.btn--g{background:var(--g);color:#fff}.btn--g:hover{background:var(--g2)}
+.btn--w{background:#fff;color:var(--g)}.btn--line{background:transparent;border:2px solid currentColor}
+.kick{display:inline-block;font:700 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--o2);margin-bottom:10px}
+section{padding:80px 0}.sec-head{text-align:center;max-width:680px;margin:0 auto 40px}.sec-head p{color:var(--mute);margin:0}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar + header */
+.top{background:var(--g);color:#DDEBDD;font-size:14px}.top .wrap{display:flex;gap:18px;justify-content:flex-end;align-items:center;min-height:40px;flex-wrap:wrap}
+.top a{text-decoration:none;display:inline-flex;gap:6px;align-items:center}.top a:hover{color:#fff}
+header.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo img{height:48px;width:auto}@media(max-width:420px){.logo img{height:40px}}
+nav.menu{margin-left:auto;display:flex;gap:4px}
+nav.menu a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--ink)}
+nav.menu a:hover,nav.menu a.on{background:var(--gl);color:var(--g)}
+.hd .btn{min-height:44px;padding:10px 18px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;transition:.2s}
+@media(max-width:920px){
+  .top .wrap{justify-content:center;gap:12px;font-size:13px}.top .em{display:none}
+  .burger{display:block}.hd .btn{display:none}
+  nav.menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;background:#fff;padding:12px 20px 20px;border-bottom:1px solid var(--line);box-shadow:var(--sh);transform:translateY(-120%);visibility:hidden;transition:transform .25s,visibility .25s;z-index:-1}
+  nav.menu.open{transform:none;visibility:visible}nav.menu a{padding:14px}
+}
+
+/* hero slider: one slide per layout, picture shown on the right */
+.hero{position:relative;overflow:hidden;color:#fff;padding:0;background:radial-gradient(900px 500px at 85% 10%,#2C6B3C 0,transparent 60%),linear-gradient(135deg,#143A20,#1E4D2B 60%,#173F23)}
+.hero__track{display:grid}
+.hero__s{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.hero__s.on{opacity:1;visibility:visible}
+.hero__in{max-width:1200px;margin:0 auto;padding:56px 24px 110px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1,.hero .h1{font:700 clamp(34px,5vw,60px)/1.08 Fraunces,serif;margin:0 0 14px;max-width:15ch}
+.hero .h1{font-size:clamp(30px,4.2vw,52px)}
+.hero h1 em{font-style:normal;color:#FFC070}
+.hero p{max-width:52ch;font-size:clamp(15px,1.5vw,18px);color:#E8F0E8;margin:0 0 10px}
+.hero .loc{color:#DDEBDD;font-size:16px;margin-bottom:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hs-badge{display:inline-block;background:var(--o);color:#fff;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:14px;letter-spacing:.02em}
+.hs-badge.so{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+.hs-num{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:440px;margin:6px 0 14px}
+.hs-num div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;text-align:center}
+.hs-num b{display:block;font:700 24px Fraunces,serif}.hs-num div:last-child b{color:#FFC070}.hs-num span{font-size:12.5px;color:#CFE0CF}
+.hs-tags{display:flex;flex-wrap:wrap;gap:6px;max-width:480px}.hs-tags span{font-size:12.5px;background:rgba(255,255,255,.1);padding:5px 10px;border-radius:999px;color:#E8F0E8}
+.hs-pic{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);aspect-ratio:4/3;border:4px solid rgba(255,255,255,.9);background:#24502F}
+.hs-pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s linear}
+.hero__s.on .hs-pic img{transform:scale(1)}
+.hs-pic figcaption{position:absolute;left:12px;bottom:12px;background:rgba(14,38,22,.78);backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.hs-bar{height:8px;border-radius:9px;background:rgba(255,255,255,.18);max-width:440px;overflow:hidden;margin-bottom:4px}.hs-bar i{display:block;height:100%;background:#FFC070;border-radius:9px}
+.hero__dots{position:absolute;z-index:3;left:0;right:0;bottom:62px;display:flex;gap:8px;justify-content:center}
+.hero__dots button{width:10px;height:10px;border-radius:999px;border:0;background:rgba(255,255,255,.5);cursor:pointer;padding:0;transition:width .3s}
+.hero__dots button.on{width:32px;background:var(--o)}
+.hero__nav{position:absolute;z-index:3;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
+.hero__nav:hover{background:var(--o)}.hero__prev{left:16px}.hero__next{right:16px}
+.hero__pause{position:absolute;z-index:3;bottom:56px;right:24px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+@media(max-width:860px){.hero__in{grid-template-columns:1fr;gap:20px;padding:20px 20px 104px}.hs-pic{order:-1;aspect-ratio:16/10;border-width:3px}.hero__nav{display:none}.hero h1{font-size:clamp(30px,8.4vw,44px)}.hero .h1{font-size:clamp(26px,7.4vw,38px)}.hero__pause{right:16px}}
+
+/* stats card over hero */
+.stats{position:relative;z-index:5;margin-top:-44px}
+.stats .wrap{background:#fff;border-radius:22px;box-shadow:var(--sh);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.stat{padding:24px 18px;text-align:center;border-right:1px solid var(--line)}.stat:last-child{border:0}
+.stat b{display:block;font:700 clamp(28px,4vw,40px) Fraunces,serif;color:var(--g)}.stat span{color:var(--mute);font-size:14px;font-weight:500}
+@media(max-width:700px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* running strip */
+.tk{background:var(--g);color:#fff;overflow:hidden;padding:14px 0;margin-top:56px;white-space:nowrap}
+.tk__row{display:inline-flex;animation:run 40s linear infinite}
+.tk .tk__row>span{display:inline-flex;align-items:center;gap:14px;padding:0 22px;font-weight:600;font-size:15px}
+.tk .tk__row>span::after{content:"◆";color:var(--o);font-size:10px;margin-left:22px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* plot cards + running carousel */
+.carousel{position:relative}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 26px;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.track .card{flex:0 0 min(360px,84vw);scroll-snap-align:start}
+.car-btns{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.car-btns button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--g)}
+.car-btns button:hover{background:var(--g);color:#fff}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 0 var(--line),0 10px 30px -20px rgba(0,0,0,.3);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;cursor:pointer;text-align:left;border:0;padding:0;font:inherit;color:inherit}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.card__img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--gl)}
+.card__img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .card__img img{transform:scale(1.06)}
+.badge{position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;font:700 12px Inter;letter-spacing:.06em;text-transform:uppercase}
+.badge--ok{background:var(--o);color:#fff}.badge--sold{background:rgba(27,36,32,.85);color:#fff}
+.card__b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card__b h3{margin:0;font-size:21px}
+.loc{color:var(--mute);font-size:14px;display:flex;gap:6px;align-items:flex-start}.loc svg{flex:none;margin-top:3px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.nums div{background:var(--bg);border-radius:12px;padding:8px 6px;text-align:center}
+.nums b{display:block;font-size:18px;color:var(--g)}.nums small{color:var(--mute);font-size:12px}
+.nums .av b{color:var(--o2)}
+.bar{height:8px;border-radius:99px;background:var(--gl);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--g2));border-radius:99px}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.more{margin-top:auto;font-weight:700;color:var(--g);font-size:14px}
+
+/* all projects */
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.chip{min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px Inter;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.search{min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);font:500 14px Inter;min-width:min(260px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.grid .card__b h3{font-size:18px}
+.empty{text-align:center;color:var(--mute);grid-column:1/-1}
+
+/* gallery */
+#gallery{background:#fff}
+.gal{columns:4 240px;column-gap:14px}@media(max-width:600px){.gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px}}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;break-inside:avoid;background:var(--gl)}
+.gal img{width:100%;transition:transform .4s}.gal button:hover img{transform:scale(1.05)}
+.photo-run{overflow:hidden;margin-top:34px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.photo-run .tk__row{animation-duration:60s;gap:14px}
+.photo-run img{height:170px;width:auto;border-radius:12px}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.about__pics{position:relative}
+.about__pics .a1{border-radius:24px;box-shadow:var(--sh);width:100%;aspect-ratio:1;object-fit:cover}
+.founder{position:absolute;right:-20px;bottom:-30px;width:46%;background:#fff;padding:10px;border-radius:20px;box-shadow:var(--sh)}
+.founder img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;object-position:top;width:100%}
+.founder p{margin:8px 4px 2px;font-weight:700;font-size:14px;line-height:1.3}.founder small{display:block;margin:0 4px 4px;color:var(--mute);font-size:12px}
+.about blockquote{margin:0 0 18px;font:600 clamp(22px,2.6vw,28px) Fraunces,serif;color:var(--g)}
+.about p{color:#39443E}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}
+.timeline div{background:var(--gl);border-radius:16px;padding:14px}
+.timeline b{display:block;font:700 22px Fraunces,serif;color:var(--g)}.timeline span{font-size:13px;color:#39443E}
+@media(max-width:900px){.about{grid-template-columns:1fr}.founder{right:10px;bottom:-20px;width:42%}.about__pics{margin-bottom:30px}}
+@media(max-width:480px){.timeline{grid-template-columns:1fr}}
+
+/* why */
+#why{background:linear-gradient(180deg,var(--gl),var(--bg))}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why div{background:#fff;border-radius:var(--r);padding:26px 22px;box-shadow:0 2px 0 var(--line)}
+.why i{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--ol);color:var(--o2);margin-bottom:16px}
+.why p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:980px){.why{grid-template-columns:1fr 1fr}}@media(max-width:560px){.why{grid-template-columns:1fr}}
+
+/* testimonials */
+.testi{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.testi .tk__row{animation-duration:50s;gap:20px;align-items:stretch;white-space:normal}
+.testi:hover .tk__row,.photo-run:hover .tk__row{animation-play-state:paused}
+.q{width:340px;background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;gap:14px}
+.q p{margin:0;color:#39443E}.q .stars{color:var(--o);letter-spacing:2px}
+.q footer{display:flex;gap:12px;align-items:center;margin-top:auto}.q footer b{display:block}.q footer small{color:var(--mute)}
+.q .av{width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
+
+/* contact */
+#contact{background:var(--g);color:#fff}
+#contact .sec-head p{color:#CFE0CF}#contact .kick{color:#FFC070}
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:28px}
+.cinfo{display:grid;gap:14px;align-content:start}
+.ci{display:flex;gap:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:18px;text-decoration:none}
+.ci i{flex:none;width:46px;height:46px;border-radius:14px;background:var(--o);display:grid;place-items:center}
+.ci small{display:block;color:#CFE0CF;font-size:13px}.ci b{font-weight:600}
+a.ci:hover{background:rgba(255,255,255,.14)}
+.map{border:0;width:100%;height:240px;border-radius:var(--r);filter:saturate(.9)}
+form.f{background:#fff;color:var(--ink);border-radius:22px;padding:26px;display:grid;gap:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.f label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.f input,.f textarea,.f select{font:16px Inter;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+.f textarea{min-height:110px;resize:vertical}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f .row{display:flex;gap:10px;flex-wrap:wrap}.f .row .btn{flex:1 1 180px}
+.f .note{font-size:13px;color:var(--mute);margin:0}.f .err{color:#B42318;font-size:14px;margin:0}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}@media(max-width:480px){.f .two{grid-template-columns:1fr}}
+
+footer.ft{background:#13331C;color:#B9CDB9;padding:30px 0 100px;font-size:14px;text-align:center}
+footer.ft .wrap{display:grid;gap:8px}footer.ft b{color:#fff}
+
+/* shortlist, EMI, mobile bar, thank-you */
+.save{background:#fff;color:var(--g);border:2px solid var(--g)}.save.on{background:var(--g);color:#fff}
+.slbar{position:fixed;left:18px;bottom:18px;z-index:60;display:none;align-items:center;gap:8px;background:var(--g);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:600 15px Inter;box-shadow:0 12px 26px -8px rgba(0,0,0,.45);cursor:pointer}
+.slbar.show{display:inline-flex}
+#slDlg{border:0;border-radius:22px;padding:0;width:min(520px,94vw);max-height:86vh}#slDlg::backdrop{background:rgba(10,25,15,.6)}
+#slDlg .in{padding:22px}#slDlg li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#slDlg ul{list-style:none;margin:10px 0 16px;padding:0}#slDlg li button{border:0;background:none;color:#B3261E;cursor:pointer;font-size:14px}
+.emi{background:#fff;border-radius:20px;padding:22px;box-shadow:0 2px 0 var(--line)}
+.emi h3{margin:0 0 4px}.emi .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.emi label{font-size:13px;font-weight:600;color:var(--mute);display:grid;gap:6px}
+.emi input{font:600 16px Inter;padding:12px;border:1px solid var(--line);border-radius:12px;width:100%;box-sizing:border-box}
+.emi .out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.emi .out div{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
+.emi .out b{display:block;font:700 20px Fraunces,serif;color:var(--g)}.emi .out span{font-size:12.5px;color:var(--mute)}
+@media(max-width:600px){.emi .g3,.emi .out{grid-template-columns:1fr}}
+.thanks{background:#E7F3E9;border:1px solid #BFDCC4;color:#1E4D2B;border-radius:14px;padding:14px 16px;font-weight:600;margin:0}
+.mbar{display:none}
+.demo{background:#FFF1DC;color:#7A4A0E;text-align:center;font-size:13.5px;font-weight:600;padding:7px 14px;border-bottom:1px solid #F2D3A6}
+@media(max-width:700px){.fab{display:none!important}.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr 1.3fr;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px -12px rgba(0,0,0,.25);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;font:700 14px Inter;text-decoration:none;color:#fff}
+  .mbar .c{background:var(--g)}.mbar .w{background:#25D366}.mbar .v{background:var(--o)}body{padding-bottom:70px}.slbar{bottom:82px;left:12px}}
+/* floating buttons */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;display:grid;gap:10px}
+.fab a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.45);color:#fff}
+.fab .wa{background:#25D366;animation:pulse 2.4s infinite}.fab .ph{background:var(--g)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+
+/* dialog: plot details + lightbox */
+dialog{border:0;padding:0;border-radius:24px;width:min(1040px,100vw - 24px);max-height:92dvh;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgba(10,25,15,.7);backdrop-filter:blur(3px)}
+.dlg{display:flex;flex-direction:column;max-height:92dvh}
+.dlg__scroll{overflow-y:auto}
+.x{position:absolute;top:12px;right:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:var(--sh);font-size:22px;cursor:pointer}
+.ph-main{position:relative;aspect-ratio:16/8;background:#000}
+.ph-main img{width:100%;height:100%;object-fit:cover}
+.ph-main .hero__nav{display:block}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:#fff;scrollbar-width:thin}
+.thumbs button{flex:none;border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;width:86px;height:58px}
+.thumbs button.on{border-color:var(--o)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.dbody{padding:24px clamp(18px,3vw,34px) 30px;display:grid;gap:22px}
+.dgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+.box{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 2px 0 var(--line)}
+.box h4{margin:0 0 12px;font:700 17px Fraunces,serif;color:var(--g)}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:15px}dl.kv dt{color:var(--mute)}dl.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{background:var(--gl);color:var(--g);padding:7px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.sizes{display:flex;flex-wrap:wrap;gap:10px}.sizes div{border:1px dashed var(--g2);border-radius:12px;padding:10px 14px;text-align:center}.sizes b{display:block;color:var(--g)}.sizes small{color:var(--mute)}
+.plan img{border-radius:12px;cursor:zoom-in;background:#fff}
+.dmap{border:0;width:100%;height:280px;border-radius:var(--r)}
+.dcta{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:800px){.dgrid{grid-template-columns:1fr}.ph-main{aspect-ratio:4/3}}
+#lb{background:transparent;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+#lb .in{position:relative;height:100%;display:grid;place-items:center;padding:60px 12px}
+#lb img{max-height:100%;max-width:100%;border-radius:12px;object-fit:contain}
+#lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-weight:600}
+@media(prefers-reduced-motion:reduce){.hs-pic img{transition:none}}
+.lang{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--g);background:#fff;color:var(--g);font:700 14px Inter;cursor:pointer;white-space:nowrap}
+.lang:hover{background:var(--g);color:#fff}
+@media(max-width:920px){.burger{margin-left:8px}.lang{margin-left:auto;min-height:42px;padding:6px 12px}}
+html[lang=ta] body{font-family:Inter,"Noto Sans Tamil",system-ui,sans-serif}
+html[lang=ta] h1,html[lang=ta] h2,html[lang=ta] h3,html[lang=ta] blockquote{font-family:"Noto Sans Tamil",Fraunces,serif;font-weight:700;letter-spacing:0}
+html[lang=ta] .hero h1{font-size:clamp(30px,4.6vw,54px);max-width:18ch}html[lang=ta] h2{font-size:clamp(24px,3.2vw,36px)}
+/* available now */
+#now{padding:60px 0 20px}
+.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.nw{position:relative;border-radius:22px;overflow:hidden;min-height:300px;color:#fff;display:flex;align-items:flex-end;box-shadow:var(--sh)}
+.nw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nw::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,38,22,.95) 15%,rgba(14,38,22,.1) 70%)}
+.nw>div{position:relative;z-index:2;padding:22px;display:grid;gap:10px;width:100%}
+.nw h3{margin:0;font-size:22px}.nw .left{display:inline-flex;align-self:start;background:var(--o);padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;width:max-content}
+.nw .row{display:flex;gap:8px;flex-wrap:wrap}.nw .btn{min-height:42px;padding:8px 16px;font-size:14px}
+.proof{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:-18px 0 30px}.proof span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
+.proof b{color:var(--g)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.steps div{background:#fff;border-radius:var(--r);padding:24px 20px;box-shadow:0 2px 0 var(--line);position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;font:700 18px Inter;margin-bottom:14px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+/* calculator */
+#calc{background:#fff}
+.calc{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;background:var(--gl);border-radius:26px;padding:clamp(22px,4vw,44px)}
+.calc form{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.calc label{display:grid;gap:6px;font-weight:600;font-size:14px}.calc input{font:600 20px Inter;padding:12px 14px;border:1px solid var(--line);border-radius:12px;width:100%}
+.calc .x2{font-size:22px;font-weight:700;color:var(--mute);padding-bottom:12px}
+.calc .quick{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.calc .quick button{min-height:40px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.res div{background:#fff;border-radius:18px;padding:18px 12px;text-align:center}.res b{display:block;font:700 clamp(22px,3vw,30px) Fraunces,serif;color:var(--g)}.res small{color:var(--mute);font-weight:600}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+.conv{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+/* faq */
+.faq{max-width:820px;margin:auto;display:grid;gap:12px}
+.faq details{background:#fff;border-radius:16px;box-shadow:0 2px 0 var(--line);padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:14px;font-size:24px;color:var(--o2)}
+.faq details[open] summary::after{content:"–"}.faq details p{margin:0 0 18px;color:#39443E}
+.tags span::before{content:"✓ "}
+.dcta .btn{flex:1 1 200px}
+.shr{display:flex;gap:8px;flex-wrap:wrap}
+html[lang=ta] .hero h1,html[lang=ta] .hero .h1{font-size:clamp(1.5rem,4vw,2.6rem);line-height:1.35}html[lang=ta] .hero p{font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="demo" role="note">Demo website made by StatsTech Solutions. All names, places, phone numbers and pictures here are made up.</div>
+<a class="sr" href="#main">Skip to content</a>
+<div class="top"><div class="wrap">
+  <a href="tel:+910000000002"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>+91 00000 00002</a>
+  <a href="tel:+910000000001"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>+91 00000 00001</a>
+  <a class="em" href="mailto:sales@example.com"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>sales@example.com</a>
+</div></div>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Nova Land Promoters home"><img src="img/logo.svg" alt="Nova Land Promoters" width="216" height="46"></a>
+  <nav class="menu" id="menu" aria-label="Main">
+    <a href="#home">Home</a><a href="#properties">Properties</a><a href="#gallery">Gallery</a><a href="#about">About us</a><a href="#contact">Contact us</a>
+  </nav>
+  <button class="lang" id="langBtn" type="button" aria-label="Change language">தமிழ்</button>
+  <a class="btn btn--o" href="#contact">Book a site visit</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div></header>
+
+<main id="main">
+<section class="hero" id="home" aria-roledescription="carousel" aria-label="Our layouts">
+  <div class="hero__track" id="heroSlides"></div>
+  <button class="hero__nav hero__prev" id="hPrev" aria-label="Previous layout">‹</button>
+  <button class="hero__nav hero__next" id="hNext" aria-label="Next layout">›</button>
+  <button class="hero__pause" id="hPause" aria-label="Pause the slides">❚❚</button>
+  <div class="hero__dots" id="heroDots"></div>
+</section>
+
+<div class="stats"><div class="wrap">
+  <div class="stat"><b data-count="14">0</b><span>Total Property</span></div>
+  <div class="stat"><b data-count="1130">0</b><span>Total Plots</span></div>
+  <div class="stat"><b data-count="1055">0</b><span>Happy Families</span></div>
+  <div class="stat"><b data-count="2015" data-plain>0</b><span>Serving since</span></div>
+</div></div>
+
+<div class="tk" aria-label="Where we have layouts"><div class="tk__row" id="tk"></div></div>
+
+<section id="now">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">Plots available now</span><h2>Book before they are gone</h2><p>These layouts still have plots. Call or WhatsApp us to book a free site visit.</p></div>
+    <div class="now" id="nowGrid"></div>
+  </div>
+</section>
+
+<section id="properties">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">Current Properties</span><h2>Find our current properties near your city</h2><p>Tap a layout to see photos, plot sizes, facilities, the layout plan and the map.</p></div>
+    <div class="carousel"><div class="track" id="curTrack" tabindex="0" aria-label="Current properties, scroll sideways"></div>
+      <div class="car-btns"><button id="cPrev" aria-label="Previous properties">←</button><button id="cNext" aria-label="Next properties">→</button></div></div>
+  </div>
+</section>
+
+<section id="all" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">All our layouts</span><h2>Every project we have promoted</h2><p>All the layouts on this site, current and completed.</p></div>
+    <div class="proof" id="proof"></div>
+    <div class="filters" role="group" aria-label="Filter layouts">
+      <button class="chip on" data-f="all">All</button><button class="chip" data-f="avail">Plots available</button><button class="chip" data-f="sold">Sold out</button>
+      <input class="search" id="q" type="search" placeholder="Search by place, e.g. Lakeview" aria-label="Search layouts by name or place">
+    </div>
+    <div class="grid" id="allGrid"></div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">How to buy</span><h2>Buying a plot with us is simple</h2><p>Our team is with you from the first call until the final registration.</p></div>
+    <div class="steps">
+      <div><h3>Call or WhatsApp</h3><p>Tell us the area, plot size and budget you have in mind.</p></div>
+      <div><h3>Visit the site</h3><p>Book a site visit. See the layout, the roads and the surroundings yourself.</p></div>
+      <div><h3>Choose your plot</h3><p>Pick your plot from the layout plan. We guide you on the payment and finance.</p></div>
+      <div><h3>Registration</h3><p>We stay by your side until the final registration of your plot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap calc">
+    <div><span class="kick">Plot size calculator</span><h2>How big is a 30 × 50 plot?</h2><p style="color:#39443E;margin:0">Type the length and width in feet. See the size in square feet, cents and grounds.</p></div>
+    <div style="display:grid;gap:16px">
+      <form id="calcF" onsubmit="return false">
+        <label>Length (feet)<input id="cL" type="number" inputmode="decimal" min="1" value="30"></label><span class="x2">×</span>
+        <label>Width (feet)<input id="cW" type="number" inputmode="decimal" min="1" value="50"></label>
+        <div class="quick"><button type="button" class="chip" data-s="30x50">30 × 50</button><button type="button" class="chip" data-s="30x40">30 × 40</button><button type="button" class="chip" data-s="15x35">15 × 35</button></div>
+      </form>
+      <div class="res" aria-live="polite"><div><b id="rSq">1,500</b><small>Sq. Ft.</small></div><div><b id="rC">3.44</b><small>Cents</small></div><div><b id="rG">0.63</b><small>Ground</small></div></div>
+      <p class="note" style="margin:0;color:var(--mute);font-size:13px">1 cent = 435.6 sq. ft. · 1 ground = 2,400 sq. ft.</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:22px"><div class="emi">
+    <h3>Loan EMI calculator</h3><p style="margin:0;color:var(--mute);font-size:14px">Planning a loan for your plot? Type the loan amount, interest rate and years. Ask us for finance guidance.</p>
+    <div class="g3"><label>Loan amount (₹)<input id="eP" type="number" inputmode="numeric" min="0" value="500000"></label><label>Interest rate (% a year)<input id="eR" type="number" inputmode="decimal" min="0" step="0.1" value="9"></label><label>Years<input id="eN" type="number" inputmode="numeric" min="1" max="30" value="10"></label></div>
+    <div class="out" aria-live="polite"><div><b id="eM">₹0</b><span>Monthly EMI</span></div><div><b id="eI">₹0</b><span>Total interest</span></div><div><b id="eT">₹0</b><span>Total to pay</span></div></div>
+    <p class="note" style="margin:10px 0 0;color:var(--mute);font-size:13px">An estimate only. The bank decides the final rate and EMI.</p>
+  </div></div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">Gallery</span><h2>Always up to date with our latest projects</h2></div>
+    <div class="filters" id="galF" role="group" aria-label="Filter photos"></div>
+    <div class="gal" id="gal"></div>
+  </div>
+  <div class="photo-run" aria-hidden="true"><div class="tk__row" id="photoRun"></div></div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="about__pics">
+      <img class="a1" src="img/house.svg" alt="A home built on a plot (drawing)" loading="lazy" width="600" height="600">
+      <div class="founder"><img src="img/founder.svg" alt="" loading="lazy"><p>S. PRAKASH</p><small>Founder &amp; Managing Director</small></div>
+    </div>
+    <div>
+      <span class="kick">About us</span>
+      <blockquote>Honest deals, happy families</blockquote>
+      <p>Nova Land Promoters is a made-up company for this demo. It helps families buy safe, approved plots in growing towns, with clear papers and good roads.</p>
+      <p>It started in 2015 by helping land owners find buyers. In 2018 it began selling its own layouts. Today it has completed many layouts and helped hundreds of families own land.</p>
+      <div class="timeline"><div><b>2015</b><span>Started helping land owners</span></div><div><b>2018</b><span>First own layout</span></div><div><b>Today</b><span>14 layouts completed</span></div></div>
+      <a class="btn btn--g" href="#contact">Meet us at our office</a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">Why choose Nova Land Promoters</span><h2>Plots you can trust, with help at every step</h2></div>
+    <div class="why">
+      <div><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i><h3>Buy any Property</h3><p>Homes plots, investment plots and plots near main roads, for different needs and budgets.</p></div>
+      <div><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg></i><h3>Sell your Property</h3><p>Want to sell your land? We find buyers for you through our network and adverts.</p></div>
+      <div><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i><h3>Financial Guidance</h3><p>We explain bank loans, the papers you need and how much you can pay each month.</p></div>
+      <div><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></i><h3>Customer Support</h3><p>From your first call until the final registration, one person from our team stays with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap"><div class="sec-head"><span class="kick">What our clients say</span><h2>See what our happy clients have to say about us</h2><p style="margin:6px 0 0;color:var(--mute);font-size:14px">Sample reviews for this demo.</p></div></div>
+  <div class="testi"><div class="tk__row" id="testi"></div></div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">Questions</span><h2>Frequently asked questions</h2></div>
+    <div class="faq">
+      <details><summary>Are the plots DTCP approved?</summary><p>Yes. Our property pages state that all the plots are DTCP approved. Ask us for the approval details of the layout you like.</p></details>
+      <details><summary>How do I book a site visit?</summary><p>Call +91 00000 00001, WhatsApp us, or fill in the form below with a date that suits you. Our team will confirm the visit.</p></details>
+      <details><summary>What plot sizes are available?</summary><p>Most layouts have 30 × 50 ft and 30 × 40 ft plots. Some have other sizes, such as 15 × 35 ft at Silver Oak City. Each layout's page shows its sizes.</p></details>
+      <details><summary>Do you help with finance?</summary><p>Yes. Our team of experienced professionals gives financial guidance for your purchase.</p></details>
+      <details><summary>Can you help me sell my property?</summary><p>Yes. If you own land and want to sell it, our network and marketing can connect you with buyers.</p></details>
+      <details><summary>Where is your office?</summary><p>No.1, Main Road, Lakeview, Demo District - 000000.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">Contact us</span><h2>Get in touch</h2><p>Call, WhatsApp or send us a message. We will help you choose the right plot.</p></div>
+    <div class="contact">
+      <div class="cinfo">
+        <a class="ci" href="tel:+910000000001"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i><span><small>Sales Enquiries</small><b>+91 00000 00001</b></span></a>
+        <a class="ci" href="tel:+910000000002"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i><span><small>Phone</small><b>+91 00000 00002</b></span></a>
+        <a class="ci" href="mailto:sales@example.com"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></i><span><small>Email</small><b>sales@example.com</b></span></a>
+        <div class="ci"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></i><span><small>Office Address</small><b>No.1, Main Road, Lakeview, Demo District - 000000</b></span></div>
+        <img class="map" src="img/office-map.svg" alt="Office location (demo drawing)" loading="lazy" style="object-fit:cover;width:100%">
+      </div>
+      <form class="f" id="form" novalidate>
+        <h3 style="margin:0">Send us a message</h3>
+        <div class="two"><label>Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91"></label></div>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label>Interested in<select name="prop" id="fProp"><option value="">Any layout</option></select></label>
+        <label style="display:flex;flex-direction:row;gap:10px;align-items:center;font-weight:500"><input type="checkbox" name="launch" value="yes" style="width:20px;height:20px;flex:none"><span>Tell me first about new layouts</span></label>
+        <div class="two"><label>Site visit date (optional)<input name="date" type="date" id="fDate"></label><label>Best time<select name="time"><option value="">Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
+        <label>Message<textarea name="msg" placeholder="Plot size, budget, a good time to call…"></textarea></label>
+        <p class="err" id="fErr" role="alert" hidden></p>
+        <label aria-hidden="true" style="position:absolute;left:-9999px">Website<input name="website_hp" tabindex="-1" autocomplete="off"></label>
+        <div class="row"><button class="btn btn--o" data-send="send" type="submit">Send enquiry</button><button class="btn btn--g" data-send="wa" type="submit">Send on WhatsApp</button></div>
+        <p class="thanks" id="fOk" role="status" hidden>Thank you! We have received your enquiry. Our team will call you soon.</p>
+        <p class="note">Please give your phone number or email so we can reply. If you give your email, you get a confirmation email.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <img src="img/logo.svg" alt="Nova Land Promoters" width="244" height="52" style="margin:0 auto 6px;background:#fff;padding:10px 16px;border-radius:14px;box-sizing:content-box">
+  <span>No.1, Main Road, Lakeview, Demo District - 000000</span>
+  <span>Sales Enquiries: <a href="tel:+910000000001">+91 00000 00001</a> · <a href="mailto:sales@example.com">sales@example.com</a></span>
+  <span>Nova Land Promoters (demo) © 2027. Demo website by StatsTech Solutions.</span>
+</div></footer>
+
+<nav class="mbar" aria-label="Quick contact"><a class="c" href="tel:+910000000001">📞 <span>Call</span></a><a class="w" target="_blank" rel="noopener" href="https://wa.me/910000000001?text=Hello%20Nova%20Land%20Promoters%2C%20I%20want%20details%20about%20your%20plots.">WhatsApp</a><a class="v" href="#contact">Book visit</a></nav>
+<button class="slbar" id="slBtn" type="button">♥ <span id="slN">0</span>&nbsp;<span>saved</span></button>
+<dialog id="slDlg" aria-label="My shortlist"><div class="in"><h3 style="margin:0">My shortlist</h3><p style="margin:4px 0 0;color:var(--mute);font-size:14px">Layouts you saved on this phone or computer.</p><ul id="slList"></ul>
+<div class="dcta"><a class="btn btn--o" id="slWa" target="_blank" rel="noopener" href="#">Send my shortlist on WhatsApp</a><button class="btn btn--line" style="color:var(--g)" type="button" id="slX">Close</button></div></div></dialog>
+<div class="fab">
+  <a class="ph" href="tel:+910000000001" aria-label="Call +91 00000 00001"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+  <a class="wa" href="https://wa.me/910000000001" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+</div>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div class="dlg"><button class="x" id="dX" aria-label="Close">×</button><div class="dlg__scroll" id="dBody"></div></div></dialog>
+<dialog id="lb" aria-label="Photo"><div class="in"><button class="x" id="lbX" aria-label="Close">×</button><button class="hero__nav hero__prev" id="lbP" aria-label="Previous photo">‹</button><img id="lbImg" alt=""><button class="hero__nav hero__next" id="lbN" aria-label="Next photo">›</button><div class="cap" id="lbCap"></div></div></dialog>
+
+<script>
+const DATA = {"current": [{"slug": "sunrise-nagar", "name": "Sunrise Nagar", "loc": "Lakeview, Demo District", "addr": "Main Road, Lakeview", "plots": 120, "sold": 96, "avail": 24, "area": "180000", "survey": "D-101/1, D-101/2", "taluk": "Lakeview", "panchayat": "Lakeview North", "district": "Demo District", "pin": "000000", "road": "30 Ft. Tar Road", "fencing": "Fully Fenced", "landmark": "Near Lakeview Lake", "bus": "Lakeview Bus Stop", "sizes": [["30 X 50", "70 Plots"], ["30 X 40", "50 Plots"]], "fac": ["Tar Road", "Street Lights", "Borewell Water", "Drainage Facility", "Park", "Nearby Schools"], "imgs": ["sunrise-nagar-1", "sunrise-nagar-2", "sunrise-nagar-3", "sunrise-nagar-4"], "plan": "sunrise-nagar-plan", "map": ""}, {"slug": "lotus-garden", "name": "Lotus Garden", "loc": "Hillview, Demo District", "addr": "Main Road, Hillview", "plots": 150, "sold": 108, "avail": 42, "area": "225000", "survey": "D-108/1, D-108/2", "taluk": "Hillview", "panchayat": "Hillview North", "district": "Demo District", "pin": "000000", "road": "30 Ft. Tar Road", "fencing": "Fully Fenced", "landmark": "Near Hillview Temple", "bus": "Hillview Bus Stop", "sizes": [["30 X 50", "90 Plots"], ["30 X 40", "60 Plots"]], "fac": ["Tar Road", "Street Lights", "Gated Community", "CCTV", "Park", "24/7 Water"], "imgs": ["lotus-garden-1", "lotus-garden-2", "lotus-garden-3", "lotus-garden-4"], "plan": "lotus-garden-plan", "map": ""}, {"slug": "rainbow-enclave", "name": "Rainbow Enclave", "loc": "Rosewood, Demo District", "addr": "Main Road, Rosewood", "plots": 95, "sold": 86, "avail": 9, "area": "130000", "survey": "D-115/1, D-115/2", "taluk": "Rosewood", "panchayat": "Rosewood North", "district": "Demo District", "pin": "000000", "road": "30 Ft. Tar Road", "fencing": "Fully Fenced", "landmark": "Near Rosewood Market", "bus": "Rosewood Bus Stop", "sizes": [["30 X 40", "95 Plots"]], "fac": ["Tar Road", "Street Lights", "Borewell Water", "Main Road Access", "Nearby Schools"], "imgs": ["rainbow-enclave-1", "rainbow-enclave-2", "rainbow-enclave-3", "rainbow-enclave-4"], "plan": "rainbow-enclave-plan", "map": ""}, {"slug": "green-park-avenue", "name": "Green Park Avenue", "loc": "Riverside, Demo District", "addr": "Main Road, Riverside", "plots": 80, "sold": 80, "avail": 0, "area": "120000", "survey": "D-122/1, D-122/2", "taluk": "Riverside", "panchayat": "Riverside North", "district": "Demo District", "pin": "000000", "road": "30 Ft. Tar Road", "fencing": "Fully Fenced", "landmark": "Near Riverside Bridge", "bus": "Riverside Bus Stop", "sizes": [["30 X 50", "80 Plots"]], "fac": ["Tar Road", "Street Lights", "Drainage Facility", "Park"], "imgs": ["green-park-avenue-1", "green-park-avenue-2", "green-park-avenue-3", "green-park-avenue-4"], "plan": "green-park-avenue-plan", "map": ""}, {"slug": "silver-oak-city", "name": "Silver Oak City", "loc": "Palm Grove, Demo District", "addr": "Main Road, Palm Grove", "plots": 60, "sold": 60, "avail": 0, "area": "52000", "survey": "D-129/1, D-129/2", "taluk": "Palm Grove", "panchayat": "Palm Grove North", "district": "Demo District", "pin": "000000", "road": "30 Ft. Tar Road", "fencing": "Fully Fenced", "landmark": "Near Palm Grove School", "bus": "Palm Grove Bus Stop", "sizes": [["15 X 35", "30 Plots"], ["30 X 40", "30 Plots"]], "fac": ["Tar Road", "Street Lights", "Power Lines", "Security Room"], "imgs": ["silver-oak-city-1", "silver-oak-city-2", "silver-oak-city-3", "silver-oak-city-4"], "plan": "silver-oak-city-plan", "map": ""}, {"slug": "coconut-grove", "name": "Coconut Grove", "loc": "Sunvalley, Demo District", "addr": "Main Road, Sunvalley", "plots": 70, "sold": 70, "avail": 0, "area": "98000", "survey": "D-136/1, D-136/2", "taluk": "Sunvalley", "panchayat": "Sunvalley North", "district": "Demo District", "pin": "000000", "road": "30 Ft. Tar Road", "fencing": "Fully Fenced", "landmark": "Near Sunvalley Bus Stand", "bus": "Sunvalley Bus Stop", "sizes": [["30 X 40", "70 Plots"]], "fac": ["Tar Road", "Street Lights", "Borewell Water", "Nearby Schools"], "imgs": ["coconut-grove-1", "coconut-grove-2", "coconut-grove-3", "coconut-grove-4"], "plan": "coconut-grove-plan", "map": ""}], "past": [{"name": "Jasmine Nagar", "loc": "Maple Park, Demo District", "addr": "Maple Park, Demo District", "plots": 50, "sold": 50, "avail": 0, "area": "70000", "imgs": ["jasmine-nagar-1"]}, {"name": "Mango Meadows", "loc": "Lakeview, Demo District", "addr": "Lakeview, Demo District", "plots": 64, "sold": 64, "avail": 0, "area": "89600", "imgs": ["mango-meadows-1"]}, {"name": "Pearl Avenue", "loc": "Riverside, Demo District", "addr": "Riverside, Demo District", "plots": 48, "sold": 48, "avail": 0, "area": "67200", "imgs": ["pearl-avenue-1"]}, {"name": "Tulip Garden", "loc": "Hillview, Demo District", "addr": "Hillview, Demo District", "plots": 72, "sold": 72, "avail": 0, "area": "100800", "imgs": ["tulip-garden-1"]}, {"name": "Neem Tree Nagar", "loc": "Palm Grove, Demo District", "addr": "Palm Grove, Demo District", "plots": 55, "sold": 55, "avail": 0, "area": "77000", "imgs": ["neem-tree-nagar-1"]}, {"name": "Banyan Enclave", "loc": "Rosewood, Demo District", "addr": "Rosewood, Demo District", "plots": 90, "sold": 90, "avail": 0, "area": "126000", "imgs": ["banyan-enclave-1"]}, {"name": "Royal Palms", "loc": "Sunvalley, Demo District", "addr": "Sunvalley, Demo District", "plots": 66, "sold": 66, "avail": 0, "area": "92400", "imgs": ["royal-palms-1"]}, {"name": "Orchid City", "loc": "Maple Park, Demo District", "addr": "Maple Park, Demo District", "plots": 110, "sold": 110, "avail": 0, "area": "154000", "imgs": ["orchid-city-1"]}], "gallery": [["Sunrise Nagar", ["sunrise-nagar-1", "sunrise-nagar-2", "sunrise-nagar-3", "sunrise-nagar-4"]], ["Lotus Garden", ["lotus-garden-1", "lotus-garden-2", "lotus-garden-3", "lotus-garden-4"]], ["Rainbow Enclave", ["rainbow-enclave-1", "rainbow-enclave-2", "rainbow-enclave-3", "rainbow-enclave-4"]], ["Green Park Avenue", ["green-park-avenue-1", "green-park-avenue-2", "green-park-avenue-3", "green-park-avenue-4"]], ["Silver Oak City", ["silver-oak-city-1", "silver-oak-city-2", "silver-oak-city-3", "silver-oak-city-4"]], ["Coconut Grove", ["coconut-grove-1", "coconut-grove-2", "coconut-grove-3", "coconut-grove-4"]]]};
+// FORM_ENDPOINT: the enquiry receiver (Google Apps Script web app, see backend/google-apps-script.gs).
+// For the preview it uses the StatsTech receiver, so enquiries go to the StatsTech sheet and email.
+// When the client sets up its own copy (backend/google-apps-script.gs), put its /exec address here; that one also
+// sends the visitor an automatic thank-you email. Empty "" = the form falls back to the visitor's email app.
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwr_tUFBMNxopFia6nlsfIRGxXRlWLDKy6dYQ37zEb9BQHZeSstuUBE1FVIsHevcV_k3A/exec", SITE_NAME = "Real estate demo website";
+const WA_SALES = "910000000001", MAIL = "sales@example.com", VIDEO = "";
+const $ = s => document.querySelector(s), img = n => `img/${n}.svg`, timg = img;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => Number(n).toLocaleString('en-IN');
+const PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>';
+const slugify = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+DATA.current.forEach(p => p.cur = true); DATA.past.forEach(p => p.slug = slugify(p.name));
+const ALL = [...DATA.current, ...DATA.past];
+let LANG = new URLSearchParams(location.search).get('lang') === 'ta' || localStorage.imLang === 'ta' ? 'ta' : 'en';
+let TA = {};
+const dir = p => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(p.name.split(' - ')[0] + ', ' + p.loc);
+const SQC = 435.6, SQG = 2400, sqft = s => { const m = s.match(/(\d+)\s*X\s*(\d+)/i); return m ? m[1] * m[2] : 0; };
+const r2 = n => (Math.round(n * 100) / 100).toLocaleString('en-IN');
+
+/* menu */
+const menu = $('#menu'), burger = $('#burger');
+burger.onclick = () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
+menu.onclick = e => { if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } };
+const secs = [...document.querySelectorAll('main section[id]')];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const id = e.target.id === 'all' ? 'properties' : e.target.id === 'why' || e.target.id === 'reviews' ? 'about' : e.target.id;
+  menu.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + id)); } }), { rootMargin: '-45% 0px -50% 0px' });
+secs.forEach(s => io.observe(s));
+
+/* hero slider: a welcome slide, then one slide per current layout (plots left first) */
+const HS = [...DATA.current].sort((a, b) => (b.avail > 0) - (a.avail > 0));
+const slideHTML = (p, k) => { const pct = Math.round(p.sold / p.plots * 100);
+  return `<div class="hero__s" role="group" aria-roledescription="slide" aria-label="${k + 2} of ${HS.length + 1}"><div class="hero__in"><div>
+    <span class="hs-badge${p.avail ? '' : ' so'}">${p.avail ? `Only ${p.avail} plots left` : 'Sold out'}</span>
+    <h2 class="h1">${esc(p.name)}</h2><div class="loc">📍 <span>${esc(p.loc)}</span></div>
+    <div class="hs-num"><div><b>${p.plots}</b><span>Plots</span></div><div><b>${p.sold}</b><span>Sold</span></div><div><b>${p.avail}</b><span>Available</span></div></div>
+    <div class="hs-bar"><i style="width:${pct}%"></i></div><p style="font-size:13px;margin:0 0 14px"><span>${pct}% sold</span></p>
+    <div class="hs-tags">${[...p.sizes.map(z => z[0] + ' ft'), ...p.fac.slice(0, 3)].map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    <div class="cta"><a class="btn btn--o" href="#layout/${p.slug}">View plots &amp; layout plan</a><a class="btn btn--line" style="color:#fff" target="_blank" rel="noopener" href="https://wa.me/${WA_SALES}?text=${encodeURIComponent('Hello Nova Land Promoters, I want to book a site visit at ' + p.name + '.')}">Book a site visit</a></div>
+  </div><figure class="hs-pic" style="margin:0"><img src="${img(p.imgs[0])}" alt="${esc(p.name)}" loading="lazy"><figcaption>${/^\d+$/.test(String(p.area)) ? fmt(+p.area) + ' Sq. Ft.' : esc(p.area)}</figcaption></figure></div></div>`; };
+$('#heroSlides').innerHTML = `<div class="hero__s on" role="group" aria-roledescription="slide" aria-label="1 of ${HS.length + 1}"><div class="hero__in"><div>
+    <span class="kick" style="color:#FFC070">Nova Land Promoters · Lakeview</span>
+    <h1>Buy the right plot for your <em>dream home</em></h1>
+    <p>Approved plots with good roads, water and street lights, in growing towns close to schools and markets.</p>
+    <p>See every layout, check the plots left, and book a free site visit in a few taps.</p>
+    <div class="cta"><a class="btn btn--o" href="#properties">View current properties</a><a class="btn btn--line" style="color:#fff" href="#contact">Talk to us</a></div>
+  </div><figure class="hs-pic" style="margin:0"><img src="${img('aerial-main')}" alt="Nova Land Promoters layouts (drawing)" fetchpriority="high"><figcaption>Nova Land Promoters layouts</figcaption></figure></div></div>` + HS.map(slideHTML).join('');
+$('#heroDots').innerHTML = ['Nova Land Promoters', ...HS.map(p => p.name)].map((t, k) => `<button aria-label="Show ${esc(t)}"${k ? '' : ' class="on"'}></button>`).join('');
+let hi = 0, ht, hpause = false;
+function hero(n) { const S = document.querySelectorAll('.hero__s'), D = document.querySelectorAll('#heroDots button');
+  S[hi].classList.remove('on'); D[hi].classList.remove('on'); hi = (n + S.length) % S.length; S[hi].classList.add('on'); D[hi].classList.add('on');
+  clearInterval(ht); if (!hpause) ht = setInterval(() => hero(hi + 1), 5000); }
+$('#hPrev').onclick = () => hero(hi - 1); $('#hNext').onclick = () => hero(hi + 1);
+$('#hPause').onclick = () => { hpause = !hpause; $('#hPause').textContent = hpause ? '▶' : '❚❚'; $('#hPause').setAttribute('aria-label', hpause ? 'Play the slides' : 'Pause the slides'); hero(hi); };
+document.querySelectorAll('#heroDots button').forEach((b, k) => b.onclick = () => hero(k));
+let tx = 0; $('.hero').addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+$('.hero').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) hero(hi + (d < 0 ? 1 : -1)); });
+hero(0);
+
+/* counters */
+const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cio.unobserve(e.target); const el = e.target, to = +el.dataset.count, plain = 'plain' in el.dataset, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = plain ? v : fmt(v) + '+'; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }));
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+/* running strip of places */
+const places = [...new Set(ALL.map(p => p.addr.replace(/\.$/, '').split(',').map(s => s.trim()).filter(s => !/\d/.test(s)).slice(-2).join(', ')))];
+const strip = places.map(p => `<span>📍 ${esc(p)}</span>`).join('') + '<span>DTCP approved plots</span><span>Site visits on request</span>';
+$('#tk').innerHTML = strip + strip.replace(/<span>/g, '<span aria-hidden="true">');
+
+/* cards */
+function card(p, i) {
+  const sold = p.avail === 0, pct = Math.round(p.sold / p.plots * 100);
+  return `<button class="card" data-slug="${p.slug}" aria-label="${esc(p.name)}: ${sold ? 'sold out' : p.avail + ' plots available'}. Open details">
+    <div class="card__img"><img src="${timg(p.imgs[0])}" alt="" loading="lazy"><span class="badge ${sold ? 'badge--sold' : 'badge--ok'}">${sold ? 'Sold out' : p.avail + ' plots available'}</span></div>
+    <div class="card__b"><h3>${esc(p.name)}</h3><div class="loc">${PIN}<span>${esc(p.addr)}</span></div>
+      <div class="nums"><div><b>${p.plots}</b><small>Plots</small></div><div><b>${p.sold}</b><small>Sold</small></div><div class="av"><b>${p.avail}</b><small>Available</small></div></div>
+      <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div><div class="meta"><span>${pct}% sold</span><span>${fmt(p.area)} Sq. Ft.</span></div>
+      ${p.cur ? '<span class="more">View details, photos &amp; layout plan →</span>' : ''}</div></button>`;
+}
+const cur = $('#curTrack');
+cur.innerHTML = DATA.current.map((p, i) => card({ ...p, cur: true }, i)).join('');
+const stepW = () => cur.querySelector('.card').offsetWidth + 22;
+$('#cPrev').onclick = () => cur.scrollBy({ left: -stepW() }); $('#cNext').onclick = () => cur.scrollBy({ left: stepW() });
+let paused = false, ct;
+['pointerenter', 'focusin', 'touchstart'].forEach(ev => cur.addEventListener(ev, () => paused = true, { passive: true }));
+['pointerleave', 'focusout'].forEach(ev => cur.addEventListener(ev, () => paused = false));
+cur.addEventListener('touchend', () => setTimeout(() => paused = false, 4000));
+ct = setInterval(() => { if (paused || document.hidden || $('#dlg').open) return; const end = cur.scrollLeft + cur.clientWidth >= cur.scrollWidth - 8; cur.scrollTo({ left: end ? 0 : cur.scrollLeft + stepW() }); }, 3000);
+
+/* all layouts grid */
+let fl = 'all';
+function drawAll() { const q = $('#q').value.trim().toLowerCase();
+  const L = ALL.map((p, i) => [p, i]).filter(([p]) => (fl === 'all' || (fl === 'sold') === (p.avail === 0)) && (!q || (p.name + ' ' + p.loc + ' ' + p.addr).toLowerCase().includes(q)));
+  $('#allGrid').innerHTML = L.length ? L.map(([p, i]) => card(p, 'a' + i)).join('') : '<p class="empty">No layout matches. Try another place name.</p>'; }
+document.querySelectorAll('#all .chip').forEach(c => c.onclick = () => { document.querySelectorAll('#all .chip').forEach(x => x.classList.toggle('on', x === c)); fl = c.dataset.f; drawAll(); });
+$('#q').oninput = drawAll; drawAll();
+document.addEventListener('click', e => { const c = e.target.closest('[data-slug]'); if (!c) return; e.preventDefault(); location.hash = 'layout/' + c.dataset.slug; });
+function route() { const m = location.hash.match(/^#layout\/(.+)$/); const p = m && ALL.find(x => x.slug === m[1]);
+  if (p) openP(p); else if (dlg.open) dlg.close(); }
+addEventListener('hashchange', route);
+
+/* details dialog */
+const dlg = $('#dlg'); let ph = [], pi = 0;
+function openP(p) {
+  ph = [...p.imgs]; pi = 0; const sold = p.avail === 0, det = !!p.survey;
+  const kv = det ? [['Survey No.', p.survey], ['Taluk', p.taluk], ['Panchayat', p.panchayat], ['District', p.district], ['PIN Code', p.pin], ['State', 'Tamil Nadu']] : [['Location', p.loc], ['Address', p.addr]];
+  const dv = [['Total Property Area', fmt(p.area) + ' Sq. Ft.'], ['Total Plots', p.plots], ['Plots Sold', p.sold], ['Available Plots', p.avail]].concat(det ? [['Road Type', p.road], ['Fencing', p.fencing], ['Landmark', p.landmark], ['Bus Stop', p.bus]] : []);
+  const msg = encodeURIComponent(`Hello Nova Land Promoters, I am interested in ${p.name}. Please share the details.`);
+  $('#dBody').innerHTML = `<div class="ph-main"><img id="pMain" src="${img(ph[0])}" alt="${esc(p.name)} photo 1">
+      ${ph.length > 1 ? '<button class="hero__nav hero__prev" id="pP" aria-label="Previous photo">‹</button><button class="hero__nav hero__next" id="pN" aria-label="Next photo">›</button>' : ''}
+      <span class="badge ${sold ? 'badge--sold' : 'badge--ok'}">${sold ? 'Sold out' : p.avail + ' plots available'}</span></div>
+    ${ph.length > 1 ? `<div class="thumbs">${ph.map((n, k) => `<button data-k="${k}" class="${k ? '' : 'on'}" aria-label="Photo ${k + 1}"><img src="${timg(n)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+    <div class="dbody">
+      <div><span class="kick">Property details</span><h2 id="dTitle" style="font-size:clamp(26px,3.4vw,36px)">${esc(p.name)}</h2><div class="loc" style="font-size:15px">${PIN}<span>${esc(p.loc)}</span></div></div>
+      <div class="nums" style="max-width:520px"><div><b>${p.plots}</b><small>Total Plots</small></div><div><b>${p.sold}</b><small>Plots Sold Out</small></div><div class="av"><b>${p.avail}</b><small>Plots Available</small></div></div>
+      ${det ? `<div class="box"><h4>Property Description</h4><p style="margin:0">${esc(p.name)} is located in ${esc(p.loc)}. All the plots are DTCP approved. The key highlights of the properties are ${esc(p.fac.join(', '))}. We have dedicated Customer Relationship Managers.</p></div>` : ''}
+      <div class="dgrid"><div class="box"><h4>Details</h4><dl class="kv">${dv.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>
+        <div class="box"><h4>${det ? 'Address' : 'Location'}</h4><dl class="kv">${kv.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div></div>
+      ${det ? `<div class="dgrid"><div class="box"><h4>Plot sizes</h4><div class="sizes">${p.sizes.map(([s, c]) => `<div><b>${esc(s)} ft</b><span class="conv">${fmt(sqft(s))} Sq. Ft. · ${r2(sqft(s) / SQC)} cents</span>${c ? `<small>${esc(c)}</small>` : ''}</div>`).join('')}</div></div>
+        <div class="box"><h4>Facilities</h4><div class="tags">${p.fac.map(f => `<span>${esc(f)}</span>`).join('')}</div></div></div>` : ''}
+      ${p.plan ? `<div class="box plan"><h4>Layout plan (floor plan)</h4><img src="${img(p.plan)}" alt="Layout plan of ${esc(p.name)}" loading="lazy" id="pPlan"><p style="margin:12px 0 0"><a class="btn btn--g" href="${img(p.plan)}" download>Download layout plan</a></p></div>` : ''}
+      ${p.map ? `<div class="box"><h4>Location</h4><iframe class="dmap" title="Map of ${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${esc(p.map)}"></iframe></div>` : ''}
+      <div class="dcta"><a class="btn btn--o" target="_blank" rel="noopener" href="https://wa.me/${WA_SALES}?text=${msg}">Enquire on WhatsApp</a><a class="btn btn--g" href="tel:+910000000001">Call +91 00000 00001</a><a class="btn btn--g" href="#contact" data-visit="${esc(p.name)}">Book a site visit</a></div>
+      <div class="dcta"><button class="btn btn--line" style="color:var(--g)" type="button" id="pShare">↗ Share with family</button><button class="btn save" type="button" id="pSave"></button>${det && VIDEO ? `<a class="btn btn--line" style="color:var(--g)" target="_blank" rel="noopener" href="${VIDEO}">▶ Watch video</a>` : ''}</div>
+    </div>`;
+  const show = k => { pi = (k + ph.length) % ph.length; $('#pMain').src = img(ph[pi]); $('#pMain').alt = `${p.name} photo ${pi + 1}`; document.querySelectorAll('.thumbs button').forEach((b, j) => b.classList.toggle('on', j === pi)); };
+  if (ph.length > 1) { $('#pP').onclick = () => show(pi - 1); $('#pN').onclick = () => show(pi + 1); document.querySelectorAll('.thumbs button').forEach(b => b.onclick = () => show(+b.dataset.k)); }
+  $('#pMain').onclick = () => lightbox(ph.map(n => [n, p.name]), pi);
+  if ($('#pPlan')) $('#pPlan').onclick = () => lightbox([[p.plan, 'Layout plan: ' + p.name]], 0);
+  const sv = $('#pSave'), svU = () => { const on = SL.includes(p.slug); sv.classList.toggle('on', on); sv.textContent = on ? '♥ Saved' : '♡ Save to shortlist'; if (LANG === 'ta') tr(sv); };
+  svU(); sv.onclick = () => { slToggle(p.slug); svU(); };
+  $('#pShare').onclick = async () => { const url = location.href.split('#')[0] + '#layout/' + p.slug, text = `${p.name}, ${p.loc}. Nova Land Promoters (demo)`;
+    if (navigator.share) { try { await navigator.share({ title: p.name, text, url }); } catch (e) {} } else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener'); };
+  $('#dBody').querySelector('[data-visit]').onclick = () => { $('#fProp').value = p.name; dlg.close(); };
+  if (!dlg.open) dlg.showModal(); $('.dlg__scroll').scrollTop = 0; if (LANG === 'ta') tr(dlg);
+}
+$('#dX').onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+dlg.addEventListener('close', () => { if (/^#layout\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+
+/* plots available now */
+$('#nowGrid').innerHTML = ALL.filter(p => p.avail > 0).sort((a, b) => a.avail - b.avail).map(p => `<article class="nw"><img src="${timg(p.imgs[0])}" alt="" loading="lazy"><div>
+  <span class="left">Only ${p.avail} plots left</span><h3>${esc(p.name)}</h3><div class="loc" style="color:#DDEBDD">${PIN}<span>${esc(p.loc)}</span></div>
+  <div class="row"><a class="btn btn--o" href="#layout/${p.slug}">See the layout</a><a class="btn btn--w" target="_blank" rel="noopener" href="https://wa.me/${WA_SALES}?text=${encodeURIComponent('Hello Nova Land Promoters, I want to book a site visit at ' + p.name + '.')}">Book a site visit</a></div></div></article>`).join('');
+const tot = ALL.reduce((a, p) => [a[0] + p.plots, a[1] + p.sold], [0, 0]);
+$('#proof').innerHTML = `<span><b>${ALL.length}</b> layouts</span><span><b>${fmt(tot[1])}</b> plots sold</span><span><b>${ALL.filter(p => !p.avail).length}</b> layouts sold out</span>`;
+function calc() { const a = +$('#cL').value || 0, b = +$('#cW').value || 0, q = a * b; $('#rSq').textContent = fmt(q); $('#rC').textContent = r2(q / SQC); $('#rG').textContent = r2(q / SQG); }
+$('#cL').oninput = $('#cW').oninput = calc; document.querySelectorAll('#calcF .chip').forEach(c => c.onclick = () => { const [a, b] = c.dataset.s.split('x'); $('#cL').value = a; $('#cW').value = b; calc(); }); calc();
+$('#fDate').min = new Date().toISOString().slice(0, 10);
+
+/* gallery + lightbox */
+const lb = $('#lb'); let LB = [], li = 0;
+function lightbox(list, k) { LB = list; li = k; lbShow(); lb.showModal(); }
+function lbShow() { li = (li + LB.length) % LB.length; $('#lbImg').src = img(LB[li][0]); $('#lbImg').alt = LB[li][1]; $('#lbCap').textContent = `${LB[li][1]} · ${li + 1} / ${LB.length}`; $('#lbP').hidden = $('#lbN').hidden = LB.length < 2; }
+$('#lbP').onclick = () => { li--; lbShow(); }; $('#lbN').onclick = () => { li++; lbShow(); }; $('#lbX').onclick = () => lb.close();
+lb.onclick = e => { if (e.target.classList.contains('in')) lb.close(); };
+document.addEventListener('keydown', e => { if (!lb.open) return; if (e.key === 'ArrowLeft') { li--; lbShow(); } if (e.key === 'ArrowRight') { li++; lbShow(); } });
+const GAL = DATA.gallery.flatMap(([n, L]) => L.map(i => [i, n]));
+let gf = '';
+$('#galF').innerHTML = `<button class="chip on" data-g="">All photos</button>` + DATA.gallery.map(([n]) => `<button class="chip" data-g="${esc(n)}">${esc(n)}</button>`).join('');
+function drawGal() { const L = GAL.filter(g => !gf || g[1] === gf); $('#gal').innerHTML = L.map((g, k) => `<button data-k="${k}" aria-label="Open photo of ${esc(g[1])}"><img src="${timg(g[0])}" alt="${esc(g[1])}" loading="lazy"></button>`).join('');
+  $('#gal').querySelectorAll('button').forEach(b => b.onclick = () => lightbox(L, +b.dataset.k)); }
+$('#galF').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; gf = c.dataset.g; $('#galF').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c)); drawGal(); };
+drawGal();
+const run = DATA.gallery.map(([, L]) => L[L.length - 1]).concat(DATA.past.map(p => p.imgs[0])).map(i => `<img src="${timg(i)}" alt="" loading="lazy">`).join('');
+$('#photoRun').innerHTML = run + run;
+
+/* testimonials */
+const T = [['Priya S.', 'Teacher', 'The team showed me three layouts in one day and explained every paper. Buying my first plot was easy.'],
+  ['Karthik R.', 'Shop owner', 'Clear price, clear papers and quick registration. I have already told my friends about them.'],
+  ['Anitha M.', 'Nurse', 'I could see the plots left on the website and book a visit. They picked us up for the site visit too.'],
+  ['Vijay K.', 'Farmer', 'They helped me sell my land at a good price and bought a plot near the school for my son.']]
+const tq = T.map(([n, r, q]) => `<figure class="q" style="margin:0"><span class="stars" aria-hidden="true">★★★★★</span><p>“${esc(q)}”</p><footer><span class="av" aria-hidden="true">${n[0]}</span><span><b>${esc(n)}</b><small>${esc(r)}</small></span></footer></figure>`).join('');
+$('#testi').innerHTML = tq + `<div aria-hidden="true" style="display:contents">${tq}</div>`;
+
+/* shortlist (saved in this browser) */
+let SL = []; try { SL = JSON.parse(localStorage.imSL || '[]').filter(x => ALL.some(p => p.slug === x)); } catch (e) {}
+function slDraw() { localStorage.imSL = JSON.stringify(SL); $('#slN').textContent = SL.length; $('#slBtn').classList.toggle('show', SL.length > 0);
+  const L = SL.map(x => ALL.find(p => p.slug === x));
+  $('#slList').innerHTML = L.map(p => `<li><a href="#layout/${p.slug}" data-slc>${esc(p.name)}</a><button type="button" data-rm="${p.slug}">Remove</button></li>`).join('');
+  $('#slWa').href = `https://wa.me/${WA_SALES}?text=${encodeURIComponent('Hello Nova Land Promoters, I like these layouts:\n' + L.map(p => '• ' + p.name + ', ' + p.loc).join('\n') + '\nPlease call me.')}`; }
+function slToggle(x) { SL = SL.includes(x) ? SL.filter(y => y !== x) : [...SL, x]; slDraw(); }
+$('#slBtn').onclick = () => $('#slDlg').showModal(); $('#slX').onclick = () => $('#slDlg').close();
+$('#slList').onclick = e => { const r = e.target.closest('[data-rm]'); if (r) { slToggle(r.dataset.rm); if (!SL.length) $('#slDlg').close(); } else if (e.target.closest('[data-slc]')) $('#slDlg').close(); };
+slDraw();
+
+/* loan EMI calculator */
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+function emi() { const P = +$('#eP').value || 0, r = (+$('#eR').value || 0) / 1200, n = (+$('#eN').value || 0) * 12;
+  const m = !n ? 0 : r ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n;
+  $('#eM').textContent = inr(m); $('#eT').textContent = inr(m * n); $('#eI').textContent = inr(Math.max(0, m * n - P)); }
+['#eP', '#eR', '#eN'].forEach(k => $(k).oninput = emi); emi();
+
+/* enquiry form: sends to the enquiry receiver (Google Sheet + email + automatic reply), or opens WhatsApp */
+$('#fProp').innerHTML += ALL.map(p => `<option>${esc(p.name)}</option>`).join('');
+let via = 'send'; document.querySelectorAll('[data-send]').forEach(b => b.onclick = () => via = b.dataset.send);
+$('#form').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), g = k => (f.get(k) || '').trim(), err = $('#fErr');
+  const phone = g('phone'), mail = g('email');
+  if (!g('name')) { err.textContent = 'Please enter your name.'; err.hidden = false; return; }
+  if (!/^[+\d][\d\s-]{7,16}$/.test(phone) && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { err.textContent = 'Please give a valid phone number or email so we can reply.'; err.hidden = false; return; }
+  err.hidden = true;
+  const text = `New enquiry from the website\nName: ${g('name')}\nPhone: ${phone || '-'}\nEmail: ${mail || '-'}\nInterested in: ${g('prop') || 'Any layout'}\nSite visit: ${g('date') || '-'} ${g('time')}\nMessage: ${g('msg') || '-'}`;
+  const slT = SL.map(x => ALL.find(p => p.slug === x).name).join(', '), full = text + (g('launch') ? '\nTell me first about new layouts: Yes' : '') + (slT ? '\nShortlist: ' + slT : '');
+  if (via === 'wa') { window.open(`https://wa.me/${WA_SALES}?text=${encodeURIComponent(full)}`, '_blank', 'noopener'); return; }
+  if (!FORM_ENDPOINT) { location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Website enquiry: ' + (g('prop') || 'plots'))}&body=${encodeURIComponent(full)}`; return; }
+  const msg = (g('msg') || '-') + (g('launch') ? '\nTell me first about new layouts: Yes' : ''), btn = e.target.querySelector('[data-send="send"]');
+  btn.disabled = true; btn.textContent = LANG === 'ta' ? 'அனுப்புகிறது…' : 'Sending…';
+  fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+    site: SITE_NAME, form: 'Real estate demo enquiry', name: g('name'), phone, mobile: phone, email: mail, prop: g('prop'), service: g('prop') || 'Any layout',
+    date: g('date'), time: g('time'), msg, message: msg + (g('date') ? '\nSite visit: ' + g('date') + ' ' + g('time') : ''), shortlist: slT, extra: slT ? 'Shortlist: ' + slT : '',
+    website_hp: g('website_hp'), lang: LANG === 'ta' ? 'Tamil' : 'English', page: location.href, referrer: document.referrer || 'Direct / typed the address', device: navigator.userAgent }) })
+  .then(() => { e.target.reset(); $('#fOk').hidden = false; $('#fOk').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); })
+  .catch(() => { err.textContent = LANG === 'ta' ? 'அனுப்ப முடியவில்லை. WhatsApp-ல் அனுப்புங்கள் அல்லது அழையுங்கள்.' : 'Could not send. Please use WhatsApp or call us.'; err.hidden = false; })
+  .finally(() => { btn.disabled = false; btn.textContent = LANG === 'ta' ? 'விசாரணையை அனுப்பு' : 'Send enquiry'; }); };
+/* language: English / Tamil (text-node translation; form messages stay in English for the office) */
+TA = {"Skip to content": "உள்ளடக்கத்துக்குச் செல்ல", "Home": "முகப்பு", "Properties": "மனைகள்", "Gallery": "புகைப்படங்கள்", "About us": "எங்களைப் பற்றி", "Contact us": "தொடர்பு கொள்ள", "Book a site visit": "இடத்தைப் பார்வையிட முன்பதிவு", "Our plots are not just a home, but a": "எங்கள் மனைகள் வெறும் வீட்டுமனை அல்ல,", "smart investment": "புத்திசாலித்தனமான முதலீடு", "Discover premium plots in prime locations with all the amenities you need for a comfortable life.": "வசதியான வாழ்க்கைக்குத் தேவையான அனைத்து வசதிகளுடன், முக்கிய இடங்களில் உள்ள தரமான மனைகளைப் பாருங்கள்.", "View current properties": "தற்போதைய மனைகளைப் பார்க்க", "Talk to us": "எங்களிடம் பேசுங்கள்", "Total Property": "மொத்த திட்டங்கள்", "Total Plots": "மொத்த மனைகள்", "Happy Families": "மகிழ்ச்சியான குடும்பங்கள்", "Serving since": "சேவை தொடங்கிய ஆண்டு", "DTCP approved plots": "DTCP அங்கீகார மனைகள்", "Site visits on request": "கேட்டால் இடப் பார்வை ஏற்பாடு", "Plots available now": "இப்போது கிடைக்கும் மனைகள்", "Book before they are gone": "முடிவதற்குள் முன்பதிவு செய்யுங்கள்", "These layouts still have plots. Call or WhatsApp us to book a free site visit.": "இந்த லேஅவுட்களில் இன்னும் மனைகள் உள்ளன. இலவச இடப் பார்வைக்கு அழையுங்கள் அல்லது WhatsApp செய்யுங்கள்.", "See the layout": "லேஅவுட்டைப் பார்க்க", "Current Properties": "தற்போதைய மனைகள்", "Find our current properties near your city": "உங்கள் ஊருக்கு அருகிலுள்ள எங்கள் மனைகள்", "Tap a layout to see photos, plot sizes, facilities, the layout plan and the map.": "புகைப்படங்கள், மனை அளவுகள், வசதிகள், லேஅவுட் வரைபடம் மற்றும் இருப்பிடம் பார்க்க ஒரு லேஅவுட்டைத் தொடுங்கள்.", "Plots": "மனைகள்", "Sold": "விற்றவை", "Available": "உள்ளவை", "Sold out": "அனைத்தும் விற்பனை", "View details, photos & layout plan →": "விவரங்கள், புகைப்படங்கள், லேஅவுட் வரைபடம் →", "All our layouts": "எங்கள் அனைத்து லேஅவுட்கள்", "Every project we have promoted": "நாங்கள் விற்பனை செய்த அனைத்துத் திட்டங்கள்", "All the layouts on this site, current and completed.": "தற்போதைய மற்றும் முடிந்த அனைத்து லேஅவுட்களும்.", "layouts": "லேஅவுட்கள்", "plots sold": "மனைகள் விற்பனை", "layouts sold out": "லேஅவுட்கள் முழுவதும் விற்பனை", "All": "அனைத்தும்", "Plots available": "மனைகள் உள்ளவை", "No layout matches. Try another place name.": "பொருந்தும் லேஅவுட் இல்லை. வேறு ஊர்ப் பெயரில் தேடுங்கள்.", "How to buy": "எப்படி வாங்குவது", "Buying a plot with us is simple": "எங்களிடம் மனை வாங்குவது எளிது", "Our team is with you from the first call until the final registration.": "முதல் அழைப்பிலிருந்து பத்திரப் பதிவு வரை எங்கள் குழு உங்களுடன் இருக்கும்.", "Call or WhatsApp": "அழையுங்கள் அல்லது WhatsApp செய்யுங்கள்", "Tell us the area, plot size and budget you have in mind.": "நீங்கள் விரும்பும் பகுதி, மனை அளவு, பட்ஜெட்டைச் சொல்லுங்கள்.", "Visit the site": "இடத்தை நேரில் பாருங்கள்", "Book a site visit. See the layout, the roads and the surroundings yourself.": "இடப் பார்வைக்கு முன்பதிவு செய்யுங்கள். லேஅவுட், சாலைகள், சுற்றுப்புறத்தை நேரில் பாருங்கள்.", "Choose your plot": "உங்கள் மனையைத் தேர்ந்தெடுங்கள்", "Pick your plot from the layout plan. We guide you on the payment and finance.": "லேஅவுட் வரைபடத்தில் உங்கள் மனையைத் தேர்ந்தெடுங்கள். பணம் செலுத்துதல், நிதி உதவி பற்றி வழிகாட்டுவோம்.", "Registration": "பத்திரப் பதிவு", "We stay by your side until the final registration of your plot.": "உங்கள் மனையின் இறுதிப் பதிவு வரை உங்களுடன் இருப்போம்.", "Plot size calculator": "மனை அளவு கணக்கீடு", "How big is a 30 × 50 plot?": "30 × 50 மனை எவ்வளவு பெரியது?", "Type the length and width in feet. See the size in square feet, cents and grounds.": "நீளம், அகலத்தை அடியில் தட்டச்சு செய்யுங்கள். சதுர அடி, சென்ட், கிரவுண்டில் அளவைப் பாருங்கள்.", "Length (feet)": "நீளம் (அடி)", "Width (feet)": "அகலம் (அடி)", "Sq. Ft.": "சதுர அடி", "Cents": "சென்ட்", "Ground": "கிரவுண்ட்", "1 cent = 435.6 sq. ft. · 1 ground = 2,400 sq. ft.": "1 சென்ட் = 435.6 சதுர அடி · 1 கிரவுண்ட் = 2,400 சதுர அடி", "Always up to date with our latest projects": "எங்கள் புதிய திட்டங்களின் புகைப்படங்கள்", "All photos": "அனைத்துப் புகைப்படங்கள்", "Founder & Managing Director": "நிறுவனர் & நிர்வாக இயக்குநர்", "Honest deals, happy families": "நேர்மையான ஒப்பந்தம், மகிழ்ச்சியான குடும்பங்கள்", "Started as a land mediation service": "நில இடைத்தரகு சேவையாகத் தொடக்கம்", "Launched our own promotions company": "சொந்த விற்பனை நிறுவனம் தொடக்கம்", "Meet us at our office": "எங்கள் அலுவலகத்தில் சந்தியுங்கள்", "Buy any Property": "எந்தச் சொத்தையும் வாங்க", "Sell your Property": "உங்கள் சொத்தை விற்க", "Financial Guidance": "நிதி வழிகாட்டல்", "We understand that financial planning plays a crucial role in real estate transactions. Our team of experienced professionals will provide you with comprehensive financial guidance.": "ரியல் எஸ்டேட் பரிவர்த்தனையில் நிதித் திட்டமிடல் மிக முக்கியம் என்பதை அறிவோம். எங்கள் அனுபவமிக்க குழு முழுமையான நிதி வழிகாட்டலை வழங்கும்.", "Customer Support": "வாடிக்கையாளர் சேவை", "What our clients say": "வாடிக்கையாளர்கள் சொல்வது", "See what our happy clients have to say about us": "எங்கள் மகிழ்ச்சியான வாடிக்கையாளர்கள் எங்களைப் பற்றிச் சொல்வது", "Business Person": "தொழில் முனைவர்", "Software Engineer": "மென்பொருள் பொறியாளர்", "Entrepreneur": "தொழில்முனைவோர்", "Bank Manager": "வங்கி மேலாளர்", "Questions": "கேள்விகள்", "Frequently asked questions": "அடிக்கடி கேட்கப்படும் கேள்விகள்", "Are the plots DTCP approved?": "மனைகள் DTCP அங்கீகாரம் பெற்றவையா?", "Yes. Our property pages state that all the plots are DTCP approved. Ask us for the approval details of the layout you like.": "ஆம். அனைத்து மனைகளும் DTCP அங்கீகாரம் பெற்றவை என எங்கள் சொத்து விவரங்கள் கூறுகின்றன. நீங்கள் விரும்பும் லேஅவுட்டின் அங்கீகார விவரங்களை எங்களிடம் கேளுங்கள்.", "How do I book a site visit?": "இடப் பார்வைக்கு எப்படி முன்பதிவு செய்வது?", "Call +91 00000 00001, WhatsApp us, or fill in the form below with a date that suits you. Our team will confirm the visit.": "+91 00000 00001-க்கு அழையுங்கள், WhatsApp செய்யுங்கள், அல்லது கீழே உள்ள படிவத்தில் உங்களுக்கு வசதியான தேதியைக் குறிப்பிடுங்கள். எங்கள் குழு உறுதி செய்யும்.", "What plot sizes are available?": "என்ன மனை அளவுகள் உள்ளன?", "Do you help with finance?": "நிதி உதவி செய்வீர்களா?", "Yes. Our team of experienced professionals gives financial guidance for your purchase.": "ஆம். உங்கள் மனை வாங்குதலுக்கு எங்கள் அனுபவமிக்க குழு நிதி வழிகாட்டல் தரும்.", "Can you help me sell my property?": "என் சொத்தை விற்க உதவுவீர்களா?", "Where is your office?": "உங்கள் அலுவலகம் எங்கே?", "Get in touch": "தொடர்பு கொள்ளுங்கள்", "Call, WhatsApp or send us a message. We will help you choose the right plot.": "அழையுங்கள், WhatsApp செய்யுங்கள் அல்லது செய்தி அனுப்புங்கள். சரியான மனையைத் தேர்ந்தெடுக்க உதவுவோம்.", "Sales Enquiries": "விற்பனை விசாரணை", "Sales Enquiries:": "விற்பனை விசாரணை:", "Phone": "தொலைபேசி", "Email": "மின்னஞ்சல்", "Office Address": "அலுவலக முகவரி", "Send us a message": "எங்களுக்குச் செய்தி அனுப்புங்கள்", "Name": "பெயர்", "Interested in": "விருப்பமான லேஅவுட்", "Any layout": "எந்த லேஅவுட்டும்", "Site visit date (optional)": "இடப் பார்வை தேதி (விருப்பம்)", "Best time": "வசதியான நேரம்", "Any time": "எந்த நேரமும்", "Morning": "காலை", "Afternoon": "மதியம்", "Evening": "மாலை", "Message": "செய்தி", "Send on WhatsApp": "WhatsApp-ல் அனுப்பு", "Send by email": "மின்னஞ்சலில் அனுப்பு", "Please give your phone number or email so we can reply.": "பதில் அனுப்ப உங்கள் தொலைபேசி எண் அல்லது மின்னஞ்சலைக் கொடுங்கள்.", "Please enter your name.": "உங்கள் பெயரை உள்ளிடுங்கள்.", "Please give a valid phone number or email so we can reply.": "சரியான தொலைபேசி எண் அல்லது மின்னஞ்சலைக் கொடுங்கள்.", "Property details": "சொத்து விவரங்கள்", "Plots Sold Out": "விற்ற மனைகள்", "Plots Available": "உள்ள மனைகள்", "Property Description": "சொத்து விளக்கம்", "Details": "விவரங்கள்", "Total Property Area": "மொத்த பரப்பளவு", "Plots Sold": "விற்ற மனைகள்", "Available Plots": "கிடைக்கும் மனைகள்", "Road Type": "சாலை வகை", "Fencing": "வேலி", "Landmark": "அடையாளம்", "Bus Stop": "பேருந்து நிறுத்தம்", "Address": "முகவரி", "Survey No.": "சர்வே எண்", "Taluk": "வட்டம்", "Panchayat": "ஊராட்சி", "District": "மாவட்டம்", "PIN Code": "அஞ்சல் குறியீடு", "State": "மாநிலம்", "Tamil Nadu": "தமிழ்நாடு", "Location": "இருப்பிடம்", "Plot sizes": "மனை அளவுகள்", "Facilities": "வசதிகள்", "Layout plan (floor plan)": "லேஅவுட் வரைபடம்", "Download layout plan": "லேஅவுட் வரைபடத்தைப் பதிவிறக்க", "Enquire on WhatsApp": "WhatsApp-ல் விசாரிக்க", "📍 Get directions": "📍 வழி காட்டு", "↗ Share with family": "↗ குடும்பத்துடன் பகிர", "▶ Watch video": "▶ வீடியோ பார்க்க", "Fully Fenced": "முழுவதும் வேலியிடப்பட்டது", "Partial Fencing": "பகுதி வேலி", "Half Compounded": "பாதி சுற்றுச்சுவர்", "Fully Compounded": "முழு சுற்றுச்சுவர்", "Tar Road": "தார் சாலை", "Street Lights": "தெரு விளக்குகள்", "Borewell Water": "ஆழ்துளைக் கிணறு நீர்", "Drainage Facility": "வடிகால் வசதி", "Park": "பூங்கா", "Nearby Schools": "அருகில் பள்ளிகள்", "Main Road Access": "பிரதான சாலை இணைப்பு", "Security Room": "பாதுகாப்பு அறை", "Power Lines": "மின் இணைப்பு", "Shopping Area": "கடை வீதி", "24/7 Water": "24 மணி நேரத் தண்ணீர்", "Electricity": "மின்சாரம்", "Drainage": "வடிகால்", "Gated Community": "பாதுகாப்பு வளாகம்", "CCTV": "சிசிடிவி கேமரா", "Water Line": "குடிநீர் இணைப்பு", "Near Hospital": "அருகில் மருத்துவமனை", "Main Road": "பிரதான சாலை", "Residential Area": "குடியிருப்புப் பகுதி", "Ground Water": "நிலத்தடி நீர்", "Power Supply": "மின் விநியோகம்", "Near by Schools": "அருகில் பள்ளிகள்", "Near by Colleges": "அருகில் கல்லூரிகள்", "Plot size, budget, a good time to call…": "மனை அளவு, பட்ஜெட், அழைக்க வசதியான நேரம்…", "Previous photo": "முந்தைய படம்", "Next photo": "அடுத்த படம்", "Close": "மூடு", "Open menu": "மெனு", "Chat on WhatsApp": "WhatsApp-ல் பேச", "Call +91 00000 00001": "+91 00000 00001-க்கு அழைக்க", "View plots & layout plan": "மனைகள் & லேஅவுட் வரைபடம் பார்க்க", "Previous layout": "முந்தைய லேஅவுட்", "Next layout": "அடுத்த லேஅவுட்", "Pause the slides": "ஸ்லைடுகளை நிறுத்த", "Play the slides": "ஸ்லைடுகளை இயக்க", "Send enquiry": "விசாரணையை அனுப்பு", "Thank you! We have received your enquiry. Our team will call you soon.": "நன்றி! உங்கள் விசாரணை கிடைத்தது. எங்கள் குழு விரைவில் உங்களை அழைக்கும்.", "Please give your phone number or email so we can reply. If you give your email, you get a confirmation email.": "பதில் அனுப்ப உங்கள் தொலைபேசி எண் அல்லது மின்னஞ்சலைக் கொடுங்கள். மின்னஞ்சல் கொடுத்தால் உறுதிப்படுத்தும் மின்னஞ்சல் வரும்.", "Tell me first about new layouts": "புதிய லேஅவுட்கள் வந்தால் முதலில் எனக்குச் சொல்லுங்கள்", "Website": "இணையதளம்", "Loan EMI calculator": "கடன் EMI கணக்கீடு", "Planning a loan for your plot? Type the loan amount, interest rate and years. Ask us for finance guidance.": "மனைக்குக் கடன் வாங்கத் திட்டமா? கடன் தொகை, வட்டி விகிதம், ஆண்டுகளைத் தட்டச்சு செய்யுங்கள். நிதி வழிகாட்டலுக்கு எங்களைக் கேளுங்கள்.", "Loan amount (₹)": "கடன் தொகை (₹)", "Interest rate (% a year)": "வட்டி விகிதம் (ஆண்டுக்கு %)", "Years": "ஆண்டுகள்", "Monthly EMI": "மாதத் தவணை", "Total interest": "மொத்த வட்டி", "Total to pay": "மொத்தம் செலுத்த வேண்டியது", "An estimate only. The bank decides the final rate and EMI.": "இது ஒரு மதிப்பீடு மட்டுமே. இறுதி வட்டியும் EMI-யும் வங்கியே முடிவு செய்யும்.", "♡ Save to shortlist": "♡ பட்டியலில் சேர்", "♥ Saved": "♥ சேர்க்கப்பட்டது", "saved": "சேமித்தவை", "My shortlist": "என் பட்டியல்", "Layouts you saved on this phone or computer.": "இந்தக் கைபேசி / கணினியில் நீங்கள் சேமித்த லேஅவுட்கள்.", "Send my shortlist on WhatsApp": "என் பட்டியலை WhatsApp-ல் அனுப்பு", "Remove": "நீக்கு", "Call": "அழைக்க", "Quick contact": "விரைவுத் தொடர்பு", "Book visit": "பார்வை முன்பதிவு", "Demo website made by StatsTech Solutions. All names, places, phone numbers and pictures here are made up.": "இது StatsTech Solutions உருவாக்கிய மாதிரி இணையதளம். இங்குள்ள பெயர்கள், இடங்கள், தொலைபேசி எண்கள், படங்கள் அனைத்தும் கற்பனையானவை.", "Nova Land Promoters · Lakeview": "Nova Land Promoters · Lakeview", "dream home": "கனவு இல்லத்துக்காக", "Approved plots with good roads, water and street lights, in growing towns close to schools and markets.": "நல்ல சாலை, தண்ணீர், தெரு விளக்குகளுடன், பள்ளிகள், கடைகளுக்கு அருகில் வளரும் ஊர்களில் அங்கீகாரம் பெற்ற மனைகள்.", "See every layout, check the plots left, and book a free site visit in a few taps.": "ஒவ்வொரு லேஅவுட்டையும் பாருங்கள், மீதமுள்ள மனைகளைச் சரிபாருங்கள், சில தொடுதல்களில் இலவச இடப் பார்வைக்கு முன்பதிவு செய்யுங்கள்.", "Nova Land Promoters layouts": "Nova Land Promoters லேஅவுட்கள்", "Search by place, e.g. Lakeview": "ஊர்ப் பெயரில் தேடுங்கள், எ.கா. Lakeview", "Nova Land Promoters is a made-up company for this demo. It helps families buy safe, approved plots in growing towns, with clear papers and good roads.": "Nova Land Promoters இந்த மாதிரிக்காக உருவாக்கிய கற்பனை நிறுவனம். வளரும் ஊர்களில் தெளிவான ஆவணங்கள், நல்ல சாலைகளுடன் பாதுகாப்பான, அங்கீகாரம் பெற்ற மனைகளை வாங்க குடும்பங்களுக்கு உதவுகிறது.", "It started in 2015 by helping land owners find buyers. In 2018 it began selling its own layouts. Today it has completed many layouts and helped hundreds of families own land.": "2015-ல் நில உரிமையாளர்களுக்கு வாங்குபவர்களைக் கண்டுபிடித்துத் தருவதில் தொடங்கியது. 2018-ல் சொந்த லேஅவுட்களை விற்கத் தொடங்கியது. இன்று பல லேஅவுட்களை முடித்து, நூற்றுக்கணக்கான குடும்பங்களுக்கு நிலம் வாங்க உதவியுள்ளது.", "Started helping land owners": "நில உரிமையாளர்களுக்கு உதவத் தொடக்கம்", "First own layout": "முதல் சொந்த லேஅவுட்", "Today": "இன்று", "14 layouts completed": "14 லேஅவுட்கள் நிறைவு", "S. PRAKASH": "S. PRAKASH", "Why choose Nova Land Promoters": "ஏன் Nova Land Promoters", "Plots you can trust, with help at every step": "நம்பக்கூடிய மனைகள், ஒவ்வொரு படியிலும் உதவி", "Homes plots, investment plots and plots near main roads, for different needs and budgets.": "வீட்டு மனைகள், முதலீட்டு மனைகள், பிரதான சாலை அருகில் மனைகள் — பல்வேறு தேவைகள், பட்ஜெட்டுகளுக்கு.", "Want to sell your land? We find buyers for you through our network and adverts.": "உங்கள் நிலத்தை விற்க வேண்டுமா? எங்கள் தொடர்புகள், விளம்பரங்கள் மூலம் வாங்குபவர்களைக் கண்டுபிடிப்போம்.", "We explain bank loans, the papers you need and how much you can pay each month.": "வங்கிக் கடன், தேவையான ஆவணங்கள், மாதம் எவ்வளவு செலுத்தலாம் என்பதை விளக்குவோம்.", "From your first call until the final registration, one person from our team stays with you.": "முதல் அழைப்பிலிருந்து இறுதிப் பதிவு வரை எங்கள் குழுவில் ஒருவர் உங்களுடன் இருப்பார்.", "Most layouts have 30 × 50 ft and 30 × 40 ft plots. Some have other sizes, such as 15 × 35 ft at Silver Oak City. Each layout's page shows its sizes.": "பெரும்பாலான லேஅவுட்களில் 30 × 50 அடி, 30 × 40 அடி மனைகள் உள்ளன. சிலவற்றில் வேறு அளவுகளும் உண்டு, உதாரணமாக Silver Oak City-ல் 15 × 35 அடி. ஒவ்வொரு லேஅவுட்டின் பக்கத்திலும் அளவுகள் உள்ளன.", "Yes. If you own land and want to sell it, our network and marketing can connect you with buyers.": "ஆம். உங்கள் நிலத்தை விற்க விரும்பினால், எங்கள் தொடர்புகளும் விற்பனை முயற்சிகளும் வாங்குபவர்களுடன் இணைக்கும்.", "Nova Land Promoters (demo) © 2027. Demo website by StatsTech Solutions.": "Nova Land Promoters (மாதிரி) © 2027. StatsTech Solutions உருவாக்கிய மாதிரி இணையதளம்.", "Sample reviews for this demo.": "இந்த மாதிரிக்கான எடுத்துக்காட்டு மதிப்புரைகள்.", "Teacher": "ஆசிரியர்", "Shop owner": "கடை உரிமையாளர்", "Nurse": "செவிலியர்", "Farmer": "விவசாயி", "“The team showed me three layouts in one day and explained every paper. Buying my first plot was easy.”": "“ஒரே நாளில் மூன்று லேஅவுட்களைக் காட்டி, ஒவ்வொரு ஆவணத்தையும் விளக்கினார்கள். என் முதல் மனை வாங்குவது எளிதாக இருந்தது.”", "“Clear price, clear papers and quick registration. I have already told my friends about them.”": "“தெளிவான விலை, தெளிவான ஆவணங்கள், விரைவான பதிவு. ஏற்கனவே என் நண்பர்களிடம் சொல்லிவிட்டேன்.”", "“I could see the plots left on the website and book a visit. They picked us up for the site visit too.”": "“இணையதளத்திலேயே மீதமுள்ள மனைகளைப் பார்த்து இடப் பார்வைக்கு முன்பதிவு செய்தேன். எங்களை அழைத்துச் செல்லவும் வந்தார்கள்.”", "“They helped me sell my land at a good price and bought a plot near the school for my son.”": "“என் நிலத்தை நல்ல விலைக்கு விற்க உதவினார்கள், என் மகனுக்குப் பள்ளி அருகில் ஒரு மனையும் வாங்கினேன்.”", "Show Nova Land Promoters": "Nova Land Promoters காட்டு", "Demo District": "Demo District", "Buy the right plot for your": "சரியான மனை வாங்குங்கள், உங்கள்"};
+const PAT = [[/^(\d+) plots available$/, '$1 மனைகள் உள்ளன'], [/^Only (\d+) plots left$/, 'இன்னும் $1 மனைகள் மட்டுமே'], [/^(\d+)% sold$/, '$1% விற்பனை'],
+  [/^([\d,.]+) Sq\. Ft\.$/, '$1 சதுர அடி'], [/^([\d,.]+) Sq\. Ft\. · ([\d,.]+) cents$/, '$1 சதுர அடி · $2 சென்ட்'], [/^(\d+) Plots$/, '$1 மனைகள்'], [/^([\d ]+X[\d ]+) ft$/, '$1 அடி'],
+  [/^(.+) is located in (.+)\. All the plots are DTCP approved\. The key highlights of the properties are (.+)\. We have dedicated Customer Relationship Managers\.$/,
+   (m, a, b, c) => `${a}, ${b} பகுதியில் அமைந்துள்ளது. அனைத்து மனைகளும் DTCP அங்கீகாரம் பெற்றவை. முக்கிய வசதிகள்: ${c.split(', ').map(x => TA[x] || x).join(', ')}. உங்களுக்கு உதவ பிரத்யேக வாடிக்கையாளர் உறவு மேலாளர்கள் உள்ளனர்.`],
+  [/^(.+) · (\d+) \/ (\d+)$/, (m, a, b, c) => `${TA[a] || a} · ${b} / ${c}`]];
+function taOf(t) { const k = t.replace(/\s+/g, ' ').trim(); if (!k) return null; if (TA[k]) return TA[k];
+  for (const [re, to] of PAT) if (re.test(k)) return k.replace(re, to); return null; }
+function tr(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode.closest('script,style,#form [data-keep]') ? 2 : 1 });
+  for (let n; n = w.nextNode();) { if (n.__en == null) n.__en = n.nodeValue; const t = LANG === 'ta' ? taOf(n.__en) : null; const v = t ? n.__en.replace(/\S[\s\S]*\S|\S/, t) : n.__en; if (n.nodeValue !== v) n.nodeValue = v; }
+  root.querySelectorAll && root.querySelectorAll('[placeholder],[aria-label]').forEach(e => ['placeholder', 'aria-label'].forEach(a => { if (!e.hasAttribute(a)) return;
+    const k = '__' + a; if (e[k] == null) e[k] = e.getAttribute(a); const t = LANG === 'ta' ? taOf(e[k]) : null; e.setAttribute(a, t || e[k]); }));
+}
+function setLang(l) { LANG = l; localStorage.imLang = l; document.documentElement.lang = l; $('#langBtn').textContent = l === 'ta' ? 'English' : 'தமிழ்';
+  $('#langBtn').setAttribute('aria-label', l === 'ta' ? 'Switch to English' : 'தமிழில் பார்க்க'); tr(document.body); }
+$('#langBtn').onclick = () => setLang(LANG === 'ta' ? 'en' : 'ta');
+new MutationObserver(ms => { if (LANG !== 'ta') return; ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 ? tr(n) : n.nodeType === 3 && n.parentNode && tr(n.parentNode))); })
+  .observe(document.body, { childList: true, subtree: true });
+setLang(LANG); route();
+</script>
+</body>
+</html>
